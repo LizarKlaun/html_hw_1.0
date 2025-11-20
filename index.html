@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+  <div class="container">
+    <h1>Практика: Цикли в JavaScript — Интерактивный сайт</h1>
+    <p class="small">Ниже — реализованы все задания. Вводите значения и нажимайте кнопки. Код использует разные виды циклов (for, while, do…while), но для пользователя это прозрачная интерфейсная работа.</p>
+
+    <section id="task1">
+      <h2>1. Сумма чисел в диапазоне</h2>
+      <div class="row">
+        <div class="flex-col">
+          <label>Первое число (a)</label>
+          <input id="t1a" type="number" value="1">
+        </div>
+        <div class="flex-col">
+          <label>Второе число (b)</label>
+          <input id="t1b" type="number" value="10">
+        </div>
+        <div class="flex-col">
+          <label>&nbsp;</label>
+          <button onclick="task1Sum()">Посчитать сумму</button>
+        </div>
+      </div>
+      <div class="output" id="out1">Результат появится здесь</div>
+    </section>
+
+    <section id="task2">
+      <h2>2. НСД (наибольший общий делитель)</h2>
+      <div class="row">
+        <div class="flex-col"><label>Число 1</label><input id="t2a" type="number" value="48"></div>
+        <div class="flex-col"><label>Число 2</label><input id="t2b" type="number" value="18"></div>
+        <div class="flex-col"><label>&nbsp;</label><button onclick="task2Gcd()">Найти НСД</button></div>
+      </div>
+      <div class="output" id="out2">Результат появится здесь</div>
+    </section>
+
+    <section id="task3">
+      <h2>3. Все делители числа</h2>
+      <div class="row">
+        <div class="flex-col"><label>Число</label><input id="t3n" type="number" value="36"></div>
+        <div class="flex-col"><label>&nbsp;</label><button onclick="task3Divisors()">Показать делители</button></div>
+      </div>
+      <div class="output" id="out3">Результат появится здесь</div>
+    </section>
+
+    <section id="task4">
+      <h2>4. Количество цифр в числе</h2>
+      <div class="row">
+        <div class="flex-col"><label>Число</label><input id="t4n" type="number" value="123456"></div>
+        <div class="flex-col"><label>&nbsp;</label><button onclick="task4Digits()">Посчитать цифры</button></div>
+      </div>
+      <div class="output" id="out4">Результат появится здесь</div>
+    </section>
+
+    <section id="task5">
+      <h2>5. Ввод 10 чисел — статистика</h2>
+      <p class="small">Ввод производится по одному числу. Используется одна переменная для ввода.</p>
+      <div class="row">
+        <div class="flex-col"><label>Число</label><input id="t5num" type="number" value="0"></div>
+        <div class="flex-col"><label>&nbsp;</label><button onclick="task5Start()">Начать ввод 10 чисел</button></div>
+      </div>
+      <div class="output" id="out5">Результат появится здесь</div>
+    </section>
+
+    <section id="task6">
+      <h2>6. Зацикленный калькулятор</h2>
+      <p class="small">Откроется модальное окно с запросами. Используется do...while.</p>
+      <div class="row"><div class="flex-col"><label>&nbsp;</label><button onclick="task6Calculator()">Открыть калькулятор</button></div></div>
+      <div class="output" id="out6">Результат появится здесь</div>
+    </section>
+
+    <section id="task7">
+      <h2>7. Сдвиг цифр числа</h2>
+      <div class="row">
+        <div class="flex-col"><label>Число (на вход: только целое, без ведущих нулей)</label><input id="t7num" type="text" value="123456"></div>
+        <div class="flex-col"><label>На сколько сдвинуть (k)</label><input id="t7k" type="number" value="2"></div>
+        <div class="flex-col"><label>&nbsp;</label><button onclick="task7Rotate()">Сдвинуть</button></div>
+      </div>
+      <div class="output" id="out7">Результат появится здесь</div>
+    </section>
+
+    <section id="task8">
+      <h2>8. Просмотр дней недели (по нажатию OK)</h2>
+      <div class="row"><div class="flex-col"><label>&nbsp;</label><button onclick="task8Days()">Показать дни</button></div></div>
+      <div class="output" id="out8">Результат появится здесь</div>
+    </section>
+
+    <section id="task9">
+      <h2>9. Таблица умножения от 2 до 9</h2>
+      <div class="row"><div class="flex-col"><label>&nbsp;</label><button onclick="task9Table()">Показать таблицу</button></div></div>
+      <div class="output" id="out9">Результат появится здесь</div>
+    </section>
+
+    <section id="task10">
+      <h2>10. Игра "Угадай число" (0–100)</h2>
+      <div class="row"><div class="flex-col"><label>&nbsp;</label><button onclick="task10Guess()">Начать игру</button></div></div>
+      <div class="output" id="out10">Результат появится здесь</div>
+    </section>
+
+    <footer style="margin-top:16px;font-size:13px;color:#556">Откройте страницу локально или загрузите на сервер. Все запросы делаются через prompt/confirm/alert для простоты.</footer>
+  </div>
+
+<script>
+  function task1Sum(){
+    let a = Number(document.getElementById('t1a').value);
+    let b = Number(document.getElementById('t1b').value);
+    if(!Number.isFinite(a) || !Number.isFinite(b)) return alert('Введите корректные числа');
+    if(a > b) [a,b] = [b,a];
+    let sum = 0;
+    for(let i = a; i <= b; i++) sum += i;
+    document.getElementById('out1').textContent = `Сумма чисел от ${a} до ${b} = ${sum}`;
+  }
+
+  function task2Gcd(){
+    let x = Math.abs(Number(document.getElementById('t2a').value));
+    let y = Math.abs(Number(document.getElementById('t2b').value));
+    if(!Number.isFinite(x) || !Number.isFinite(y)) return alert('Введите корректные числа');
+    if(x === 0 && y === 0){ document.getElementById('out2').textContent = 'НСД отсутствует (оба числа 0)'; return; }
+    while(x !== 0 && y !== 0){
+      if(x > y) x = x - y;
+      else y = y - x;
+    }
+    const gcd = x === 0 ? y : x;
+    document.getElementById('out2').textContent = 'НСД = ' + gcd;
+  }
+
+  function task3Divisors(){
+    let n = Math.trunc(Number(document.getElementById('t3n').value));
+    if(!Number.isFinite(n) || n === 0) { document.getElementById('out3').textContent = 'Введите ненулевое число'; return; }
+    n = Math.abs(n);
+    let divs = [];
+    for(let i = 1; i <= Math.sqrt(n); i++){
+      if(n % i === 0){
+        divs.push(i);
+        if(i !== n / i) divs.push(n / i);
+      }
+    }
+    divs.sort((a,b)=>a-b);
+    document.getElementById('out3').textContent = 'Делители: ' + divs.join(', ');
+  }
+
+  function task4Digits(){
+    let raw = document.getElementById('t4n').value.trim();
+    if(raw === '' || isNaN(Number(raw))){ document.getElementById('out4').textContent = 'Введите число'; return; }
+    let n = Math.abs(Number(raw));
+    if(n === 0){ document.getElementById('out4').textContent = 'Количество цифр: 1'; return; }
+    let count = 0;
+    while(n >= 1){
+      n = Math.floor(n / 10);
+      count++;
+    }
+    document.getElementById('out4').textContent = 'Количество цифр: ' + count;
+  }
+
+  function task5Start(){
+    let positive = 0, negative = 0, zeros = 0, even = 0, odd = 0;
+    for(let i = 0; i < 10; i++){
+      let s = prompt(`Введите число (${i+1}/10):`, '0');
+      if(s === null){ 
+        break;
+      }
+      let num = Number(s);
+      if(!Number.isFinite(num)) { alert('Некорректный ввод, попробуйте еще раз'); i--; continue; }
+      if(num > 0) positive++; else if(num < 0) negative++; else zeros++;
+      if(Math.trunc(num) % 2 === 0) even++; else odd++;
+    }
+    document.getElementById('out5').textContent = `Додатних: ${positive}\nВід'ємних: ${negative}\nНулів: ${zeros}\nПарних: ${even}\nНепарних: ${odd}`;
+  }
+
+  function task6Calculator(){
+    let log = [];
+    do{
+      let a = prompt('Первое число:','0'); if(a === null) break; a = Number(a);
+      let b = prompt('Второе число:','0'); if(b === null) break; b = Number(b);
+      let op = prompt('Операция (+, -, *, /):','+'); if(op === null) break;
+      let res;
+      switch(op){
+        case '+': res = a + b; break;
+        case '-': res = a - b; break;
+        case '*': res = a * b; break;
+        case '/': res = b === 0 ? 'Ошибка: деление на 0' : a / b; break;
+        default: res = 'Неверная операция';
+      }
+      log.push(`${a} ${op} ${b} = ${res}`);
+    } while(confirm('Хотите решить ещё пример?'));
+    document.getElementById('out6').textContent = log.length ? log.join('\n') : 'Пользователь отменил/ничего не вычислено.';
+  }
+
+  function task7Rotate(){
+    let s = document.getElementById('t7num').value.trim();
+    let k = Number(document.getElementById('t7k').value);
+    if(!/^-?\d+$/.test(s)){ document.getElementById('out7').textContent = 'Введите целое число без десятичных точек'; return; }
+    let sign = '';
+    if(s.startsWith('-')){ sign = '-'; s = s.slice(1); }
+    k = Math.trunc(k);
+    if(s.length === 0){ document.getElementById('out7').textContent = 'Число пустое'; return; }
+    k = ((k % s.length) + s.length) % s.length;
+    let rotated = s.slice(k) + s.slice(0,k);
+    document.getElementById('out7').textContent = `Результат: ${sign}${rotated}`;
+  }
+
+  function task8Days(){
+    const days = ['Понедельник','Вторник','Среда','Четверг','Пятница','Суббота','Воскресенье'];
+    let i = 0;
+    while(true){
+      const ok = confirm(`День недели: ${days[i]}.\nПоказать следующий? (OK = да, Отмена = нет)`);
+      if(!ok) break;
+      i = (i + 1) % days.length;
+    }
+    document.getElementById('out8').textContent = 'Пользователь завершил просмотр дней.';
+  }
+
+  function task9Table(){
+    let out = '';
+    for(let a = 2; a <= 9; a++){
+      out += `${a} × 1..10:\n`;
+      for(let b = 1; b <= 10; b++){
+        out += `${a} × ${b} = ${a*b}\n`;
+      }
+      out += '\n';
+    }
+    document.getElementById('out9').textContent = out;
+  }
+
+  function task10Guess(){
+    let low = 0, high = 100;
+    let steps = 0;
+    while(low <= high){
+      let mid = Math.floor((low + high) / 2);
+      steps++;
+      let ans = prompt(`Ваше число > ${mid}, < ${mid} или == ${mid}? Введите '>' '<' или '='`);
+      if(ans === null){ document.getElementById('out10').textContent = 'Игра отменена пользователем'; return; }
+      ans = ans.trim();
+      if(ans === '>'){
+        low = mid + 1;
+      } else if(ans === '<'){
+        high = mid - 1;
+      } else if(ans === '=' || ans === '=='){
+        document.getElementById('out10').textContent = `Угадано число: ${mid} за ${steps} попыток`;
+        return;
+      } else {
+        alert("Неверный ввод — используйте '>' '<' или '='");
+      }
+    }
+    document.getElementById('out10').textContent = 'Число в интервале не найдено (возможно, противоречивые ответы)';
+  }
+
+</script>
+</body>
+</html>
